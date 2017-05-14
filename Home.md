@@ -19,9 +19,10 @@ Program se spouští se třemi parametry:
 `-m`soubor s modelem (xxx_3d_a.mod)  
 Všechny soubory se zadávají i s plnou cestou, případně s umístěním od aktuálního adresáře.
 
-Struktura souboru s modelem
----------------------------
-Soubor s modelm je složen ze čtyř částí:
+Struktura souboru s modelem a seznamem stanic
+--------------------------------------------
+Soubor s modelem se označuje příponou \*.mod
+a je složen ze čtyř částí:
 1. Prvních 7 řádků obsahuje základní parametry modelu
 2. Seznam seismických stanic a jejich souřadnic
 3. Odkaz na soubor definice povrchu
@@ -36,20 +37,25 @@ Soubor s modelm je složen ze čtyř částí:
 7. řádek: počet stanic
 
 ### Seznam stanic a jejich souřadnic
+Následuji záznamy s údaji o stanicích. Každý záznam je na jednom řádku
+a obsahuje tyto položky oddělené mezerou:
+- Název stanice (musí být v apostrofech)
+- Polohové souřadnice X, Y a nadmořskou výšku. Souřadnicový systém S-JTSK (Křovák) ale v jednotkách \[km\].
+- Staniční korekce. Přičítá se k vypočtenému času průchodu.
 
 ### Soubor definice povrchu
 
-Řádek s názvem souboru obsahující povrch (surface) obsahuje určení tohoto souboru s celou cestou.
+Soubor modelu obsahuje pouze odkaz na soubor s definicí povrchu.
+Řádek s názvem souboru s definicí povrchu následuje za seznamem stanic. Uvádí se název souboru se celou cestou, uzavřený v apostrofech.
 
-Soubor s povrchem (surface) obsahuje tuto změnu:  
-Souřadnice v Křovákovi se uvádějí ve tvaru 13F6.0. Tzn. na řádku je
-maximálně třináct reálných čísel na nula desetiných míst zabírající 6 znaků.
-Jedná se tedy o řádky s XY souřadnicemi (druhý až ...). Pokud číslo je
-kratší musí se doplnit mezerami. V původním surface byla tato čísla ve
-formátu 16F5.0.
-
-Příklad zápisu souřadnic v surface souboru pro Kraslice  
-` 993.  994.  995.  996.  997.  998.  999.  1000. 1001. 1002. 1003. 1004. 1005.`  
-`1006. 1007. 1008. 1009. 1010. 1011. 1012. 1013. 1014. 1015. 1016.`  
-` 865.  866.  867.  868.  869.  870.  871.  872.  873.  874.  875.  876.  877.`  
-` 878.  879.  880.  881.  882.  883.  884.  885.  886.`  
+Vlastní soubor s definicí povrchu má následijící strukturu:
+Povrch je ovzorkovám v obdélníkové síti Nx x Ny bodů. Síť je rovnoběžná s mapovým souřadnicovým systémem, krok vzorkování nemusí být pravidelný. 
+- na prvním řádku se uvede počet vzorkovacích uzlů Nx, Ny ve směru os X a Y.
+- řádky s Nx souřadnicemi X, S-JTSK \[km\]
+- řádky s Ny souřadnicemi Y, S-JTSK \[km\]
+  Souřadnice se uvádějí ve tvaru 13F6.0. Tzn. na řádku je
+  maximálně třináct reálných čísel na nula desetiných míst zabírající 6 znaků.
+  Pokud číslo je kratší, musí se doplnit mezerami.
+- následuje řádek s parametrem napjatosti spline plochy
+- nadmořské výšky povrchu v jednotkách \[km\], Ny řádků, Nx hodnot na každém řádku. Výše uvedené souřadnice X se přiřazují zleva doprava a ! souřadnice Y od spodního řádku k hornímu řádku !
+  
