@@ -5,9 +5,8 @@ The program has been in use for 30 years and continues to be maintained for docu
 
 ***
 
-Původní dokumentace programu je ve zprávě [Firbas P., Werl M.: HYPO3D, rev. 9.00. 
-Lokalizace ve 3D blokovém prostředí. Etapová zpráva. Geofyzika n.p., Brno 1988]
-(https://github.com/firbas/hypo3d/blob/master/doc/hypo3d_Werl.pdf)
+Původní dokumentace programu je ve zprávě 
+[Firbas P., Werl M.: HYPO3D, rev. 9.00. Lokalizace ve 3D blokovém prostředí. Etapová zpráva. Geofyzika n.p., Brno 1988](https://github.com/firbas/hypo3d/blob/master/doc/hypo3d_Werl.pdf)
 
 Při úpravách programu, které provedl v roce 1997 Libor Vejmělek a Vladimír Dvořák, došlo ke změnám
 ve způsobu spouštění programu a k úpravám formátu souboru, který definuje rychlostní model.
@@ -31,7 +30,7 @@ a je složen ze čtyř částí:
 1. řádek: poměr Vp/Vs
 2. řádek: úhel natočení modelových souřadnic vůči mapovým
 3. řádek: Xo [km] - počátek modelových (lokálních) souřadnic vůči mapovým (Křovák)
-4. řádek: Xo [km] - počátek modelových souřadnic vůči mapovým
+4. řádek: Yo [km] - počátek modelových souřadnic vůči mapovým
 5. řádek: "model error" "reading error"
 6. řádek: úhel k severu vůči modelovým souřadnicím (-azimut)
 7. řádek: počet stanic
@@ -46,16 +45,4 @@ a obsahuje tyto položky oddělené mezerou:
 ### Soubor definice povrchu
 
 Soubor modelu obsahuje pouze odkaz na soubor s definicí povrchu.
-Řádek s názvem souboru s definicí povrchu následuje za seznamem stanic. Uvádí se název souboru se celou cestou, uzavřený v apostrofech.
-
-Vlastní soubor s definicí povrchu má následijící strukturu:
-Povrch je ovzorkovám v obdélníkové síti Nx x Ny bodů. Síť je rovnoběžná s mapovým souřadnicovým systémem, krok vzorkování nemusí být pravidelný. 
-- na prvním řádku se uvede počet vzorkovacích uzlů Nx, Ny ve směru os X a Y.
-- řádky s Nx souřadnicemi X, S-JTSK \[km\]
-- řádky s Ny souřadnicemi Y, S-JTSK \[km\]
-  Souřadnice se uvádějí ve tvaru 13F6.0. Tzn. na řádku je
-  maximálně třináct reálných čísel na nula desetiných míst zabírající 6 znaků.
-  Pokud číslo je kratší, musí se doplnit mezerami.
-- následuje řádek s parametrem napjatosti spline plochy
-- nadmořské výšky povrchu v jednotkách \[km\], Ny řádků, Nx hodnot na každém řádku. Výše uvedené souřadnice X se přiřazují zleva doprava a ! souřadnice Y od spodního řádku k hornímu řádku !
-  
+Řádek s názvem souboru s definicí povrchu následuje za seznamem stanic. Uvádí se název souboru s celou cestou, uzavřený v apostrofech.
