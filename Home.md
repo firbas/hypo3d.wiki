@@ -44,5 +44,5 @@ a obsahuje tyto položky oddělené mezerou:
 
 ### Soubor definice povrchu
 
-Soubor modelu obsahuje pouze odkaz na soubor s definicí povrchu.
+Soubor modelu obsahuje pouze odkaz na [soubor s definicí povrchu](file_surface).
 Řádek s názvem souboru s definicí povrchu následuje za seznamem stanic. Uvádí se název souboru s celou cestou, uzavřený v apostrofech.
