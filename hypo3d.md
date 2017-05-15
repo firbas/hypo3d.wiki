@@ -46,3 +46,21 @@ a obsahuje tyto položky oddělené mezerou:
 
 Soubor modelu obsahuje pouze odkaz na [soubor s definicí povrchu](file_surface).
 Řádek s názvem souboru s definicí povrchu následuje za seznamem stanic. Uvádí se název souboru s celou cestou, uzavřený v apostrofech.
+
+### Rychlostní model
+
+Geometrie rychlostního modelu je popsaná v lokálních (modelových souřadnicích), jejichž vztah k mapovým
+souřadnicím je určený souřadnicemi počátku a úhlem natočení uvedenými na 2. až 4. řádku souboru s modelem (viz. výše [Základní parametry modelu])
+
+Prostor modelu je rozčleněn na kvádry, které jsou vymezeny navzájem rovnoběžnými rovinami, kolmými k osám modelových souřadnic Xm, Ym, Zm.
+V souboru s modelem je uváděn:
+- počet vrstev Nx, Ny, Nz ve směru Xm, Ym, Zm, ve smyslu počet řezných rovin k dané ose + 1
+- Nx-1 souřadnic, ve kterých řezné roviny protínají osu Xm, jednotky \[km\]
+- Ny-1 souřadnic, ve kterých řezné roviny protínají osu Ym
+- Nz-1 souřadnic, ve kterých řezné roviny protínají osu Zm.
+  Osa Zm je orientovaná vzhůru, tedy hloubky se udávají jako záporná čísla.
+  Hodnoty rychlostí se uvádějí v jednotkách \[km/s\] ve vertikálních profilech,
+  pro kvádry vymezené stejnými souřadnicemi Xm, Ym, v pořadí od nejhlubší vrstvy směrem k povrchu.
+
+
+
