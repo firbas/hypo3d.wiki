@@ -31,9 +31,9 @@ Soubor modelu obsahuje pouze odkaz na [soubor s definicí povrchu](file_surface)
 
 ### Rychlostní model
 
-Geometrie rychlostního modelu je popsaná v lokálních (modelových souřadnicích), jejichž vztah k mapovým
+Geometrie rychlostního modelu je popsaná v lokálních (modelových) souřadnicích, jejichž vztah k mapovým
 souřadnicím je určený souřadnicemi počátku a úhlem natočení uvedenými na 2. až 4. řádku souboru s modelem 
-(viz. výše [Základní parametry modelu][#základní-parametry-modelu] )
+(viz. výše [Základní parametry modelu](#základní-parametry-modelu) )
 
 Prostor modelu je rozčleněn navzájem rovnoběžnými rovinami, kolmými k osám modelových souřadnic Xm, Ym, Zm.
 Takto vzniklým kvádrům je přiřazena rychlost šíření podélných seismických vln v jednotkách \[km/s\].
@@ -51,8 +51,4 @@ V souboru s modelem jsou údaje:
    Řádky jednotlivých vertikálních rychlostích profilů jsou proloženy komentářovými řádky,
    při změně souřadnice Xm jedním, při změně obou souřadnic Xm, Ym dvěma a komentářovými řádky.
    Forormát zápisu je nejlépe patrný z [příkladu zápisu rychlostního modelu]
-
-
-
-
 
