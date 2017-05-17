@@ -50,5 +50,5 @@ V souboru s modelem jsou údaje:
    nakonec po ose Ym (odstavce řádků). 
    Řádky jednotlivých vertikálních rychlostích profilů jsou proloženy komentářovými řádky,
    při změně souřadnice Xm jedním, při změně obou souřadnic Xm, Ym dvěma a komentářovými řádky.
-   Forormát zápisu je nejlépe patrný z [příkladu zápisu rychlostního modelu]
+   Formát zápisu je nejlépe patrný z [příkladu zápisu rychlostního modelu](webnet.mod)
 
