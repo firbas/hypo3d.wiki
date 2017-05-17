@@ -14,13 +14,23 @@ ve způsobu spouštění programu a k úpravám formátu souboru, který definuj
 ## Spouštění programu hypo3d ##
 Program se spouští se třemi parametry:  
 `-i`vstupní soubor (hypofile)
-`-o`výstupní soubor (hyp3)
+`-o`výstupní soubor (hy3)
 `-m`soubor s modelem (xxx_3d_a.mod)  
 Všechny soubory se zadávají i s plnou cestou, případně s umístěním od aktuálního adresáře.
 
 [Soubor s modelem](file_model) se označuje příponou \*.mod.
 Obsahuje základní parametry modelu, seznam seismických stanic a jejich souřadnic,
 odkaz na soubor definice povrchu a rychlostní model.
+
+Vstupní soubor ([hypofile](file_hy3)) obsahuje odečty časů nasazení a amplitud
+jednotlivých fází seismických vln, zjištěných při vyhodnocování seismického záznamu.
+
+Výstupní soubor představuje přehledný výpis vstupních hodnot a výsledků lokalizace.
+
+
+
+
+
 
 
 
