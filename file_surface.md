@@ -9,3 +9,5 @@ Povrch je ovzorkovám v obdélníkové síti Nx x Ny bodů. Síť je rovnoběžn
   Pokud číslo je kratší, musí se doplnit mezerami.
 - následuje řádek s parametrem napjatosti spline plochy
 - nadmořské výšky povrchu v jednotkách \[km\], Ny řádků, Nx hodnot na každém řádku. Výše uvedené souřadnice X se přiřazují zleva doprava a **! souřadnice Y od spodního řádku k hornímu řádku !**. Přitom mapové souřadnice S-JTSK jsou orientovány X k jihu a Y k západu.
+
+[Ukázka souboru s definicí povrchu](SURFACE_KRA.DAT)
