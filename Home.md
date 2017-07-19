@@ -1,5 +1,3 @@
-Notes on using HYPO3D will be written mainly in Czech. You can add notes in both English and Czech.
-
 The HYPO3D program is used  in Institute of Physics of the Earth, Masaryk University in Brno.
 The program has been in use for 30 years and continues to be maintained for documentation purposes.
 
@@ -22,17 +20,8 @@ Všechny soubory se zadávají i s plnou cestou, případně s umístěním od a
 Obsahuje základní parametry modelu, seznam seismických stanic a jejich souřadnic,
 odkaz na soubor definice povrchu a rychlostní model.
 
-Vstupní soubor ([hypofile](file_hy3)) obsahuje odečty časů nasazení a amplitud
+Vstupní soubor ([hypofile](file_hyp)) obsahuje odečty časů nasazení a amplitud
 jednotlivých fází seismických vln, zjištěných při vyhodnocování seismického záznamu.
 
-Výstupní soubor představuje přehledný výpis vstupních hodnot a výsledků lokalizace.
-
-
-
-
-
-
-
-
-
+Výstupní soubor ([hy3file](file_hy3))  představuje přehledný výpis vstupních hodnot a výsledků lokalizace.
 
