@@ -1,13 +1,21 @@
-### Soubor s definicí povrchu ###
-Soubor s definicí povrchu má následijící strukturu:
-Povrch je ovzorkovám v obdélníkové síti Nx x Ny bodů. Síť je rovnoběžná s mapovým souřadnicovým systémem, krok vzorkování nemusí být pravidelný. 
-- na prvním řádku se uvede počet vzorkovacích uzlů Nx, Ny ve směru os X a Y.
-- řádky s Nx souřadnicemi X, S-JTSK \[km\]
-- řádky s Ny souřadnicemi Y, S-JTSK \[km\]
-  Souřadnice se uvádějí ve tvaru 13F6.0. Tzn. na řádku je
-  maximálně třináct reálných čísel na nula desetiných míst zabírající 6 znaků.
-  Pokud číslo je kratší, musí se doplnit mezerami.
-- následuje řádek s parametrem napjatosti spline plochy
-- nadmořské výšky povrchu v jednotkách \[km\], Ny řádků, Nx hodnot na každém řádku. Výše uvedené souřadnice X se přiřazují zleva doprava a **! souřadnice Y od spodního řádku k hornímu řádku !**. Přitom mapové souřadnice S-JTSK jsou orientovány X k jihu a Y k západu.
 
-[Ukázka souboru s definicí povrchu](SURFACE_KRA.DAT)
+### Surface definition file ###
+
+The surface definition file has the following structure: 
+Surface is sampled in a rectangular network of Nx x Ny points. 
+The network is parallel to the map coordinate system, the sampling step may not be regular.
+
+- on the first line, the number of sampling nodes Nx, Ny in the X and Y axis direction is entered.
+- rows with Nx coordinates X, S-JTSK [km]
+- rows with Ny coordinate Y, S-JTSK [km] 
+  The coordinates are 13F6.0. 
+  I.e the line is a maximum of thirteen real numbers to zero decimal places occupying 6 characters. 
+  If the number is shorter, it must be filled with spaces.
+- followed by a line with the b-spline tension factor
+- surface altitudes in [km], Ny lines, Nx values per line. 
+  The above coordinates X are assigned from left to right and
+  **! the Y coordinate from the bottom line to the top row!**.
+  S-JTSK map coordinates are oriented X to the south and Y to the west.
+
+[Example of a surface definition file](SURFACE_KRA.DAT)
+

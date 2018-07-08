@@ -1,54 +1,57 @@
-Struktura souboru s modelem a seznamem stanic
---------------------------------------------
-Soubor s modelem se označuje příponou \*.mod
-a je složen ze čtyř částí:
-1. Prvních 7 řádků obsahuje základní parametry modelu
-2. Seznam seismických stanic a jejich souřadnic
-3. Odkaz na soubor definice povrchu
-4. Rychlostní model
-### Základní parametry modelu ###
-1. řádek: poměr Vp/Vs
-2. řádek: úhel natočení modelových souřadnic vůči mapovým
-3. řádek: Xo [km] - počátek modelových (lokálních) souřadnic vůči mapovým (Křovák)
-4. řádek: Yo [km] - počátek modelových souřadnic vůči mapovým
-5. řádek: "model error" "reading error"
-6. řádek: úhel k severu vůči modelovým souřadnicím (-azimut)
-7. řádek: počet stanic
 
-### Seznam stanic a jejich souřadnic
+Structure of a model
+--------------------
+The file with the model is marked with the extension \*.mod
+and consists of four parts:
+1. The first 7 lines contain basic model parameters
+2. List of seismic stations and their coordinates
+3. Reference to the surface definition file
+4. Velocity model
+### Basic Model Parameters ###
+1. line: Vp / Vs ratio                                                   
+2. line: The angle of rotation of model coordinates to map coordinates              
+3. line: Xo [km] - The origin of model (local) coordinates in the map coordinates (Křovák)   
+4. line: Yo [km] - origin of model coordinates                     
+5. line: "model error" "reading error"                                   
+6. line: The angle of model coordinates to North (-azimut)                      
+7. line: number of stations                                              
 
-Následuji záznamy s údaji o stanicích. Každý záznam je na jednom řádku
-a obsahuje tyto položky oddělené mezerou:
+### Stations list and their coordinates
 
-* Název stanice (musí být v apostrofech)
-* Polohové souřadnice X, Y a nadmořskou výšku. Souřadnicový systém S-JTSK (Křovák) ale v jednotkách \[km\].
-* Staniční korekce. Přičítá se k vypočtenému času průchodu.
+The following are the records of station data.
+Each record is on one line and contains the following items separated by a space:
 
-### Soubor definice povrchu
+* Station name (must be in apostrophes)
+* Position coordinates X, Y and altitude. Coordinate system S-JTSK (Křovák) but in units of [km].
+* Station correction. The correction is added to the calculated propagation time.
 
-Soubor modelu obsahuje pouze odkaz na [soubor s definicí povrchu](file_surface).
-Řádek s názvem souboru s definicí povrchu následuje za seznamem stanic. Uvádí se název souboru s celou cestou, uzavřený v apostrofech.
+### Surface definition file
 
-### Rychlostní model
+The model file contains only a reference to [the surface definition file](file_surface).
+The row with the name of the surface definition file follows the list of stations. 
+The file name is listed with the whole path enclosed in the apostrophes.
 
-Geometrie rychlostního modelu je popsaná v lokálních (modelových) souřadnicích, jejichž vztah k mapovým
-souřadnicím je určený souřadnicemi počátku a úhlem natočení uvedenými na 2. až 4. řádku souboru s modelem 
-(viz. výše [Základní parametry modelu](#základní-parametry-modelu) )
+### Velocity model
 
-Prostor modelu je rozčleněn navzájem rovnoběžnými rovinami, kolmými k osám modelových souřadnic Xm, Ym, Zm.
-Takto vzniklým kvádrům je přiřazena rychlost šíření podélných seismických vln v jednotkách \[km/s\].
-V souboru s modelem jsou údaje:
+Geometry of the velocity model is described in local (model) coordinates, whose relation to map
+coordinates is determined by the coordinates of the origin and the angle of rotation shown on the 2nd to 4th line of the file with the model
+(see above [Basic Model Parameters](#Basic-Model-Parameters))
 
-* počet vrstev Nx, Ny, Nz ve směru Xm, Ym, Zm, ve smyslu počet řezných rovin k dané ose + 1
-* Nx-1 souřadnic, ve kterých řezné roviny protínají osu Xm, jednotky \[km\]
-* Ny-1 souřadnic, ve kterých řezné roviny protínají osu Ym
-* Nz-1 souřadnic, ve kterých řezné roviny protínají osu Zm.
-   Osa Zm je orientovaná vzhůru, tedy hloubky se udávají jako záporná čísla.
-* Hodnoty rychlostí se uvádějí v jednotkách \[km/s\] ve vertikálních profilech,
-   pro kvádry vymezené stejnými souřadnicemi Xm, Ym, v pořadí od nejhlubší vrstvy směrem k povrchu.
-   Hodnoty rychlosti se vypisují po ose Zm (na řádku), následně po ose Xm (řádky za sebou), 
-   nakonec po ose Ym (odstavce řádků). 
-   Řádky jednotlivých vertikálních rychlostích profilů jsou proloženy komentářovými řádky,
-   při změně souřadnice Xm jedním, při změně obou souřadnic Xm, Ym dvěma a komentářovými řádky.
-   Formát zápisu je nejlépe patrný z [příkladu zápisu rychlostního modelu](webnet.mod)
+The space of the model is divided into voxels by parallel planes with irregular spacings, 
+perpendicular to the axes of the model coordinates Xm, Ym, Zm
+and velocities of longitudinal seismic waves in units of [km/s]
+are assigned to these voxels.
+The model file contains the data:
 
+* the number of layers Nx, Ny, Nz in the direction Xm, Ym, Zm, in terms of number of cutting planes per axis + 1
+* Nx-1 coordinates in which the cutting planes cross the Xm axis, the units [km]
+* Ny-1 coordinates in which the cutting planes intersect the Ym axis
+* Nz-1 coordinates in which the cutting planes intersect the Zm axis.
+  The Zm axis is oriented upward, so the depths are given as negative numbers.
+* Values of velocities are given in units of [km/s] in vertical profiles,
+   for blocks defined by the same coordinates Xm, Ym, in order from the deepmost layer towards the surface.
+   Velocities are written along the Zm axis (items), followed by the Xm axis (lines),
+   finally on Ym axis (paragraphs).
+   The rows of individual vertical velocity profiles are interlaced with comment lines,
+   when changing the coordinate Xm one, changing both coordinates Xm, Ym two comment lines.
+   Notation is evident from the example [velocity model entry](webnet.mod)
