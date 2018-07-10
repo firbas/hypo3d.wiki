@@ -21,11 +21,11 @@ The program starts with three parameters:
 ```
 All files must be entered with the full path or with the relative path from the current directory.
 
-The input [model file](file_model) is marked with the extension \*.mod.
-It contains basic model parameters, a list of seismic stations and their coordinates, a reference to a surface definition file, and a velocity model.
+The input [model file](file_model) is marked with the extension `\*.mod`.
+It contains basic model parameters, a list of seismic stations and their coordinates, a reference to a [urface definition file](file_surface) and a velocity model.
 
-The input [hyp file](file_hyp) is marked with the extension \*.hyp.
-It contains readings od a seismic record -- the times and amplitudes of the arrivals of individual phases of seismic waves.
+The input [hyp file](file_hyp) is marked with the extension `\*.hyp`.
+It contains readings on a seismic record -- the times and amplitudes of the arrivals of individual phases of seismic waves.
 
-The output [hy3 file](file_hy3) is marked with the extension \*.hy3
+The output [hy3 file](file_hy3) is marked with the extension `\*.hy3`
 and it lists the localization results.
