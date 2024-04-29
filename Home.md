@@ -62,7 +62,7 @@ In the initial phase of the calculation, the ray is traced solely in the velocit
 model for P waves. Then, in the subsequent phase, this traced ray is utilized
 to compute the propagation time in both velocity models, encompassing both P and S waves.
 
-It is only applied if the $v_P$/$v_S$ velocity ratio in the model is not contatnt.
+It is only applied if the $v_P/v_S$ velocity ratio in the model is not contatnt.
 
 1. ``--split_ray`` not entered (default):
    The ray is traced only in the velocity model for P-waves.
@@ -85,11 +85,11 @@ With the update to version 10.79, the program now allows the input
 of two velocity models for P-wave and S-wave velocities.
 The velocity model v_p is entered explicitly and the velocity model
 v_s can be entered:
-1. By constant velocity ratio $v_P$/$v_S$, as before.
+1. By constant velocity ratio $v_P/v_S$, as before.
 2. By entering the parameters of a function representing
    the relationship between velocity $v_S$ and velocity $v_P$.
  3. By explicitly entering two velocity models for $v_S$ and $v_P$.
-The segments of the velocity model are labelled as "wave S".
+The segments of the velocity model are labelled as ``wave S``.
 However, the first segment corresponding to the P-waves is
 not labelled as such for compatibility with older versions.
 

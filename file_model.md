@@ -20,17 +20,21 @@ and consists of four parts:
 
 When S-wave velocities $v_S$ are not explicitly provided, we define a function
 that computes them based on the P-wave velocities $v_P$
-We assume a linear dependency, governed by the mandatory parameter ``vp_over_vs`` ratio.
+We assume a linear dependency, governed by the mandatory parameter $v_P/v_S$ ratio ``Rps``.
 This relationship can be refined with two linear segments.
 The first segment pertains to weathered layers and sedimentary rocks
 (referred to as mud-rock in Castagano's (1985) framework),
 while the second segment applies to consolidated rocks.
 Additionally, we introduce two optional parameters, ``vA`` and ``vB``.
+The first segment applies to velocities where $v_P > vA$ and $v_P <= vB$
+and is defined by the section (A,B) (refer to the figure).
+Here, point A denotes the intercept $vA=v_P(v_S=0)$,
+and point B marks the intersection of the first and second segments.
 The second segment applies to velocities where $v_P > vB$
-and follows a straightforward proportionality $v_S = v_P / (vp_over_vs)$.
-The first segment is defined by the section (vA,vB) (refer to the figure).
-Here, point vA denotes the intercept $v_P(v_S=0)$,
-and point vB marks the intersection of the first and second segments.
+and follows a straightforward proportionality $v_S = v_P / \mathrm{Rps}$.
+
+[[/images/vs_vp.png|vs_vp]]
+
 
 ### Stations list and their coordinates
 
