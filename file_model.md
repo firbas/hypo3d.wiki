@@ -8,13 +8,29 @@ and consists of four parts:
 3. Reference to the surface definition file
 4. Velocity model
 ### Basic Model Parameters ###
-1. line: Vp / Vs ratio                                                   
-2. line: The angle of rotation of model coordinates to map coordinates              
-3. line: Xo [km] - The origin of model (local) coordinates in the map coordinates (Křovák)   
-4. line: Yo [km] - origin of model coordinates                     
-5. line: "model error" "reading error"                                   
-6. line: The angle of model coordinates to North (-azimut)                      
-7. line: number of stations                                              
+1. line: Parameters of $v_S(v_P)$ function - Vp/Vs ratio, [vA, vB]
+2. line: The angle of rotation of model coordinates to map coordinates
+3. line: Xo [km] - The origin of model (local) coordinates in the map coordinates (Křovák)
+4. line: Yo [km] - origin of model coordinates
+5. line: model error, [reading error]
+6. line: The angle of model coordinates to North (-azimut)
+7. line: Number of stations
+
+#### Parameters of the $v_S(v_P)$ relationship
+
+When S-wave velocities $v_S$ are not explicitly provided, we define a function
+that computes them based on the P-wave velocities $v_P$
+We assume a linear dependency, governed by the mandatory parameter ``vp_over_vs`` ratio.
+This relationship can be refined with two linear segments.
+The first segment pertains to weathered layers and sedimentary rocks
+(referred to as mud-rock in Castagano's (1985) framework),
+while the second segment applies to consolidated rocks.
+Additionally, we introduce two optional parameters, ``vA`` and ``vB``.
+The second segment applies to velocities where $v_P > vB$
+and follows a straightforward proportionality $v_S = v_P / (vp_over_vs)$.
+The first segment is defined by the section (vA,vB) (refer to the figure).
+Here, point vA denotes the intercept $v_P(v_S=0)$,
+and point vB marks the intersection of the first and second segments.
 
 ### Stations list and their coordinates
 
@@ -28,7 +44,7 @@ Each record is on one line and contains the following items separated by a space
 ### Surface definition file
 
 The model file contains only a reference to [the surface definition file](file_surface).
-The row with the name of the surface definition file follows the list of stations. 
+The row with the name of the surface definition file follows the list of stations.
 The file name is listed with the whole path enclosed in the apostrophes.
 
 ### Velocity model
@@ -37,7 +53,7 @@ Geometry of the velocity model is described in local (model) coordinates, whose 
 coordinates is determined by the coordinates of the origin and the angle of rotation shown on the 2nd to 4th line of the file with the model
 (see above [Basic Model Parameters](#Basic-Model-Parameters))
 
-The space of the model is divided into voxels by parallel planes with irregular spacings, 
+The space of the model is divided into voxels by parallel planes with irregular spacings,
 perpendicular to the axes of the model coordinates Xm, Ym, Zm
 and velocities of longitudinal seismic waves in units of [km/s]
 are assigned to these voxels.
@@ -55,3 +71,11 @@ The model file contains the data:
    The rows of individual vertical velocity profiles are interlaced with comment lines,
    when changing the coordinate Xm one, changing both coordinates Xm, Ym two comment lines.
    Notation is evident from the example [velocity model entry](webnet.mod)
+
+If we enter the S-wave velocity model explicitly, we enter it after the P-wave velocity model.
+At the beginning of the line we put the keyword
+
+``wave S``
+
+and then enter the $v_S$ velocity values in the same structure as for the P-waves.
+

@@ -1,37 +1,112 @@
 
-The HYPO3D program is used  in Institute of Physics of the Earth, Masaryk University in Brno.
-The program has been in use for 30 years and continues to be maintained for documentation purposes.
+# HYPO3D Wiki
 
-***
+## Introduction
 
-The original documentation of the program is in the report
-[Firbas P., Werl M.: HYPO3D, rev. 9.00. Lokalizace ve 3D blokovém prostředí. Etapová zpráva. Geofyzika n.p., Brno 1988](https://github.com/firbas/hypo3d/blob/master/doc/hypo3d_Werl.pdf)
+HYPO3D is a seismic event localization program used at the Institute of Physics of the Earth,
+Masaryk University in Brno.
+Originally developed in 1988, the program has undergone several modifications over the years
+to adapt to changing technologies and requirements.
+This wiki serves as a user manual for the HYPO3D program.
 
-The interface of the program was somewhat modified in comparison to the original documentation in 1997 when the program was transferred from the HP minicomputer to the SUN workstation.
-There were changes in the way the program was started and the format of the file that defines the velocity model.
+## Getting Started
 
-Now the program compiles and runs under Linux.
+### Installation
 
-## Starting the hypo3d program
-The program starts with three arguments:
-```
--i input file (hyp file)
--o output file (hy3 file)
--m file with model (mod file)
-```
-There must be no space between the option `-i`, `-o`, `-m` and the argument.
-All files must be entered with the full path or with the relative path from the current directory.
+The HYPO3D program runs on Linux. To install the program, follow these steps:
 
-Example of a program call:
+1. Clone the HYPO3D repository from GitHub:
+   ```bash
+   git clone https://github.com/firbas/hypo3d.git
+   ```
+
+2. Navigate to the cloned repository directory:
+   ```bash
+   cd hypo3d/src
+   ```
+
+3. Compile the program:
+   ```bash
+   make
+   ```
+
+### Usage
+
+The HYPO3D program is executed with the following command-line arguments:
+
+- `-i`: Input file (`.hyp` file)
+- `-o`: Output file (`.hy3` file)
+- `-m`: Model file (`.mod` file)
+- `--split_ray`: Optional keyword for split-ray processing
+
+Example command to run HYPO3D:
 ```bash
 hypo3d -ievent000.hyp -oevent000.hy3 -mmodelA.mod
 ```
 
-The input [model file](file_model) is marked with the extension `\*.mod`.
-It contains basic model parameters, a list of seismic stations and their coordinates, a reference to a [surface definition file](file_surface) and a velocity model.
+Ensure that all file paths are specified correctly either with the full path or relative to the current directory.
 
-The input [hyp file](file_hyp) is marked with the extension `\*.hyp`.
-It contains readings on a seismic record -- the times and amplitudes of the arrivals of individual phases of seismic waves.
+#### Optional keyword --split_ray
 
-The output [hy3 file](file_hy3) is marked with the extension `\*.hy3`
-and it lists the localization results.
+In the context of the HYPO3D location program, the optional parameter `--split_ray`
+addresses the decision of whether to conduct independent ray tracing for each
+of the two velocity models, corresponding to P and S waves, separately.
+
+Given that we utilize an approximate solution for the direct problem,
+and the perturbation procedure isn't perfectly applied (where ray tracing occurs
+in a 1-D model while time integration operates in a 3-D model),
+it suggests that conducting separate ray tracing for each model may be unnecessary.
+
+Instead, an alternative procedure can be adopted.
+In the initial phase of the calculation, the ray is traced solely in the velocity
+model for P waves. Then, in the subsequent phase, this traced ray is utilized
+to compute the propagation time in both velocity models, encompassing both P and S waves.
+
+It is only applied if the $v_P$/$v_S$ velocity ratio in the model is not contatnt.
+
+1. ``--split_ray`` not entered (default):
+   The ray is traced only in the velocity model for P-waves.
+2. ``--split_ray`` entered:
+   The ray is traced in both velocity models independetly.
+
+
+## File Formats
+
+### Model File (.mod)
+
+The [model file](file_model) contains:
+
+- Basic model parameters
+- Seismic station coordinates
+- Reference to a [surface definition file](file_surface)
+- Crustal [velocity model](file_model)
+
+With the update to version 10.79, the program now allows the input
+of two velocity models for P-wave and S-wave velocities.
+The velocity model v_p is entered explicitly and the velocity model
+v_s can be entered:
+1. By constant velocity ratio $v_P$/$v_S$, as before.
+2. By entering the parameters of a function representing
+   the relationship between velocity $v_S$ and velocity $v_P$.
+ 3. By explicitly entering two velocity models for $v_S$ and $v_P$.
+The segments of the velocity model are labelled as "wave S".
+However, the first segment corresponding to the P-waves is
+not labelled as such for compatibility with older versions.
+
+
+### Hyp File (.hyp)
+
+The [hyp file](file_hyp) contains seismic record readings, including the times and amplitudes of seismic wave arrivals.
+
+### Hy3 File (.hy3)
+
+The [hy3 file](file_hy3) contains the localization results generated by the HYPO3D program.
+
+## Documentation
+
+- For more detailed information about the HYPO3D program, refer to the original documentation:
+  [Firbas P., Werl M.: HYPO3D, rev. 9.00. Lokalizace ve 3D blokovém prostředí. Etapová zpráva. Geofyzika n.p., Brno 1988](https://github.com/firbas/hypo3d/blob/master/doc/hypo3d_Werl.pdf)
+
+## Contributing
+
+If you'd like to contribute to the HYPO3D project, feel free to submit pull requests or open issues on the GitHub repository.
