@@ -23,12 +23,13 @@ that computes them based on the P-wave velocities $v_P$
 We assume a linear dependency, governed by the mandatory parameter $v_P/v_S$ ratio ``Rps``.
 This relationship can be refined with two linear segments.
 The first segment pertains to weathered layers and sedimentary rocks
-(referred to as mud-rock in Castagano's (1985) framework),
+(referred to as mud-rock in Castagna (1985) framework),
 while the second segment applies to consolidated rocks.
 Additionally, we introduce two optional parameters, ``vA`` and ``vB``.
-The first segment applies to velocities where $v_P > vA$ and $v_P <= vB$
+The first segment applies to velocities where
+$v_P > \mathrm{vA}$ and $v_P <= \mathrm{vB}$
 and is defined by the section (A,B) (refer to the figure).
-Here, point A denotes the intercept $vA=v_P(v_S=0)$,
+Here, point A denotes the x-intercept $vA \equiv v_P(v_S=0)$,
 and point B marks the intersection of the first and second segments.
 The second segment applies to velocities where $v_P > vB$
 and follows a straightforward proportionality $v_S = v_P / \mathrm{Rps}$.
@@ -83,3 +84,9 @@ At the beginning of the line we put the keyword
 
 and then enter the $v_S$ velocity values in the same structure as for the P-waves.
 
+### Literature
+
+Castagna J. P., Batzle M. L., Eastwood R. L. (1985):
+Relationships between compressional-wave and shear-wave velocities
+in clastic silicate rocks.
+Geophysics, vol. 50, no.4 (APRIL 1985). p. 571-581.
