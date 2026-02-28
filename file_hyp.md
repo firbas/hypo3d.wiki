@@ -5,7 +5,9 @@ Input hyp file
 It is usual to label this file with the extension `\*.hyp`. 
 
 It contains readings on a seismic record -- the times and amplitudes of the arrivals of individual phases of seismic waves.
-One record is on one line. One entry contains the following items:
+One record is on one line. Number of records is limited to 180.
+
+One entry contains the following items:
 
 |attribute|field <br> no. | fortran <br> format | character <br> positions |  |
 | :------- | ----: | :-------: | ---------: | :-----------: |

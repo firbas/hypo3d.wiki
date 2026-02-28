@@ -7,6 +7,7 @@ and consists of four parts:
 2. List of seismic stations and their coordinates
 3. Reference to the surface definition file
 4. Velocity model
+
 ### Basic Model Parameters ###
 1. line: Parameters of $v_S(v_P)$ function - Vp/Vs ratio, [vA, vB]
 2. line: The angle of rotation of model coordinates to map coordinates
@@ -40,11 +41,15 @@ and follows a straightforward proportionality $v_S = v_P / \mathrm{Rps}$.
 ### Stations list and their coordinates
 
 The following are the records of station data.
+Number of records is given on line 7 of this file with the model.
+The maximum number of stations is limited to 180.
 Each record is on one line and contains the following items separated by a space:
 
 * Station name (must be in apostrophes)
 * Position coordinates X, Y and altitude. Coordinate system S-JTSK (Křovák) but in units of [km].
 * Station correction. The correction is added to the calculated propagation time.
+   The correction is given in seconds and can be positive or negative.
+   One or two values can be given, the first one is for P-waves and the second one for S-waves.
 
 ### Surface definition file
 
