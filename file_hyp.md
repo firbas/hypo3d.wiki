@@ -28,13 +28,19 @@ One entry contains the following items:
 | amp_v   |  15  | 1pe12.6 | 56 - 67   | velocity [m/s]     |
 | period  |  16  | 1pe12.6 | 69 - 80   | period [s]         |
 
-The format is strict for the first two columns `'(a5, 1x, a1)'`, 
-other columns may be in free format separated by a space.
+The format is strict only for the station name. The first five characters
+of the line are reserved for the station name. The other columns from the sixth
+character onwards can be in a free format separated by spaces.
+
+The second item is the phase name.
+Program works only with the first character of the phase name,
+but it is possible to use more characters (10 max.) for the phase name,
+for example `Pn`, `Sg`, `Lg` etc.
 
 These items are not used by the program: 
 ichan (number of channel), micros (microseconds), pol (polarity) and
-amp_d (displacement).
-
+amp_d (displacement). But they must be present in the file,
+otherwise the program will not read the file correctly.
 
 The weight codes wx can be 0, 1, 2, 3, 4. Weighing is treated as follows:
 1) Calculate weights to the formula
@@ -48,3 +54,18 @@ Therefore, if there is an arrival weight code wx = 4, the residue of this arriva
 on the calculation of the position of the hypocentre (minimization of the object function). 
 For such arrival, the propagation time is calculated only informally.
 
+Example of a hyp file is shown below:
+```
+LUKC P  99 17 10 08 23 51 44 573 000 0 0.000000e+00  0 0.000000e+00 0.000000e+00
+LOSC P  99 17 10 08 23 51 45 486 000 0 0.000000e+00  0 0.000000e+00 0.000000e+00
+MUVC P  99 17 10 08 23 51 45 692 000 0 0.000000e+00  0 0.000000e+00 0.000000e+00
+SUPC P  99 17 10 08 23 51 46 865 000 0 0.000000e+00  0 0.000000e+00 0.000000e+00
+LUKC S  99 17 10 08 23 51 46 965 000 0 1.020000e-09  0 1.147511e-07 5.585000e-02
+MORC P  99 17 10 08 23 51 47 542 000 0 0.000000e+00  0 0.000000e+00 0.000000e+00
+LOSC S  99 17 10 08 23 51 48 514 000 0 4.600000e-10  0 3.537656e-08 8.170000e-02
+MUVC S  99 17 10 08 23 51 48 712 000 0 6.600000e-10  0 6.334049e-08 6.547000e-02
+VRAC P  99 17 10 08 23 51 50 530 000 0 0.000000e+00  0 0.000000e+00 0.000000e+00
+SUPC S  99 17 10 08 23 51 50 757 000 0 4.000000e-10  0 2.159659e-08 1.163736e-01
+MORC S  99 17 10 08 23 51 51 954 000 0 2.800000e-10  0 1.434283e-08 1.226600e-01
+VRAC S  99 17 10 08 23 51 57 013 000 0 3.600000e-10  0 3.521636e-08 6.423000e-02
+```
